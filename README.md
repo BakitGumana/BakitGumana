@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kyo.png">
-  <img width="100%" src="./assets/kyo-motion.svg" alt="KYO • Security Engineering">
+  <img width="100%" src="./assets/kyo-motion.svg" alt="KYO">
 </picture>
 
 <h3>Hi, I’m Kyo.</h3>
