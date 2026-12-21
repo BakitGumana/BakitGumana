@@ -47,9 +47,9 @@ write(name.toLowerCase(),`<svg xmlns="http://www.w3.org/2000/svg" width="480" he
 // Tools render as icon tiles: self-contained skillicons SVGs inlined into the card
 // (external <image> refs would not load once GitHub proxies the SVG through camo).
 const toolkit=[
-['LANGUAGES',['go','py','lua']],
-['WEB',['ts','react']],
-['INFRASTRUCTURE',['linux','docker','postgres']]]
+['LANGUAGES',['go','ts','rust','py','js']],
+['FRONTEND',['react','html','css']],
+['INFRASTRUCTURE',['postgres','docker','linux','windows']]]
 let tk=''
 for(let j=0;j<14;j++)tk+='<path d="M735 122 Q'+(845-j*6)+' '+(106-j*4)+' 905 '+(58+j*3)+' T1095 '+(28+j*7)+'" />'
 const tile=(slug,x,y,size)=>{
