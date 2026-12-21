@@ -3,9 +3,25 @@
   <img width="100%" src="./assets/kyo-motion.svg" alt="KYO">
 </picture>
 
-<h3>Hi, I’m Kyo.</h3>
-<p>I study cybersecurity in the Philippines. I build tools that help analysts spot suspicious activity, investigate alerts and review security findings.</p>
+<div align="center">
+
+<h3>Hi, I’m Kyo. <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Hand%20gestures/Waving%20Hand.png" width="24" alt="👋"></h3>
+
+<p>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2800&pause=900&color=66BAFF&center=true&vCenter=true&width=680&height=70&lines=Cybersecurity+student+in+the+Philippines;I+build+tools+that+help+analysts;spot+threats+%C2%B7+investigate+alerts+%C2%B7+review+findings;XDR+%C2%B7+web+security+%C2%B7+OSINT+%C2%B7+honeypots" alt="Cybersecurity student in the Philippines — building tools for analysts">
+</p>
+
+<p>
+  <a href="https://github.com/IloveSinigang666/SENTRIX-XDR"><img src="https://img.shields.io/badge/SENTRIX--XDR-endpoint_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="SENTRIX-XDR — endpoint monitoring"></a>
+  <a href="https://github.com/IloveSinigang666/ZERQON"><img src="https://img.shields.io/badge/ZERQON-web_security-66baff?style=flat-square&labelColor=0c131f" alt="ZERQON — web security assessments"></a>
+  <br>
+  <a href="https://github.com/IloveSinigang666/ORACULIS"><img src="https://img.shields.io/badge/ORACULIS-OSINT_recon-85beff?style=flat-square&labelColor=0c131f" alt="ORACULIS — open-source intelligence"></a>
+  <a href="https://github.com/IloveSinigang666/HONEYTRAP"><img src="https://img.shields.io/badge/HONEYTRAP-honeypot_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="HONEYTRAP — honeypot monitoring"></a>
+</p>
+
 <p><a href="mailto:ryukisha788@gmail.com">Email me ↗</a>　 ·　 <a href="https://github.com/IloveSinigang666?tab=repositories">Browse repositories ↗</a></p>
+
+</div>
 
 <h2>Selected projects</h2>
 <p align="center">
