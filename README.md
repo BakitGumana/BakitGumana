@@ -1,22 +1,27 @@
-<img src="./assets/kyo.png" width="100%" alt="KYO. Security Engineering" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/kyo.png">
+  <img width="100%" src="./assets/kyo-motion.svg" alt="KYO • Security Engineering">
+</picture>
 
-**I’m Kyo, a cybersecurity student in the Philippines.**  
-I build tools for threat detection, incident response and network analysis.
+<h3>Hi, I’m Kyo.</h3>
+<p>I study cybersecurity in the Philippines. I build tools that help analysts spot suspicious activity, investigate alerts and review security findings.</p>
+<p><a href="mailto:ryukisha788@gmail.com">Email me ↗</a>　 ·　 <a href="https://github.com/IloveSinigang666?tab=repositories">Browse repositories ↗</a></p>
 
-[Email](mailto:ryukisha788@gmail.com) · [Repositories](https://github.com/IloveSinigang666?tab=repositories)
+<h2>Selected projects</h2>
+<p align="center">
+  <a href="https://github.com/IloveSinigang666/SENTRIX-XDR"><img width="49%" src="./assets/sentrix-xdr.svg" alt="SENTRIX-XDR — Endpoint monitoring"></a>
+  <a href="https://github.com/IloveSinigang666/ZERQON"><img width="49%" src="./assets/zerqon.svg" alt="ZERQON — Web security assessments"></a>
+  <br>
+  <a href="https://github.com/IloveSinigang666/ORACULIS"><img width="49%" src="./assets/oraculis.svg" alt="ORACULIS — Open-source intelligence"></a>
+  <a href="https://github.com/IloveSinigang666/HONEYTRAP"><img width="49%" src="./assets/honeytrap.svg" alt="HONEYTRAP — Honeypot monitoring"></a>
+</p>
 
-## Selected projects
-
-| Project | Focus |
-| :--- | :--- |
-| **[SENTRIX-XDR](https://github.com/IloveSinigang666/SENTRIX-XDR)** | Endpoint monitoring and incident response |
-| **[ZERQON](https://github.com/IloveSinigang666/ZERQON)** | Authorized web security assessments |
-| **[ORACULIS](https://github.com/IloveSinigang666/ORACULIS)** | Open-source intelligence and digital footprint analysis |
-| **[HONEYTRAP](https://github.com/IloveSinigang666/HONEYTRAP)** | Honeypot monitoring and event analysis |
-
-## Toolkit
-
-`Go` `Python` `TypeScript` `Lua` `React` `PostgreSQL` `Docker` `Linux`
+<h2>Toolkit</h2>
+<table width="100%">
+<tr><td width="33%"><b>Languages</b><br><br><code>Go</code> <code>Python</code> <code>Lua</code></td>
+<td width="33%"><b>Web</b><br><br><code>TypeScript</code> <code>React</code></td>
+<td width="34%"><b>Infrastructure</b><br><br><code>Linux</code> <code>Docker</code> <code>PostgreSQL</code></td></tr>
+</table>
 
 ## Activity
 
