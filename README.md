@@ -18,7 +18,7 @@
 
 <h2>Toolkit</h2>
 <p align="center">
-  <img width="100%" src="./assets/toolkit.svg" alt="Toolkit - Languages: Go, TypeScript, Rust, Python, JavaScript | Frontend: React, HTML, CSS | Infrastructure: PostgreSQL, Docker, Linux, Windows">
+  <img width="100%" src="./assets/toolkit.svg" alt="Toolkit - Languages: Python, JavaScript, TypeScript, Go, Rust, Bash | Frontend: HTML, CSS, Tailwind, React, Vite | Workflow: Git, GitHub, VS Code | Security: Nmap, Wireshark, OWASP ZAP, Ghidra">
 </p>
 
 ## Activity
