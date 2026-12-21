@@ -17,11 +17,9 @@
 </p>
 
 <h2>Toolkit</h2>
-<table width="100%">
-<tr><td width="33%"><b>Languages</b><br><br><code>Go</code> <code>Python</code> <code>Lua</code></td>
-<td width="33%"><b>Web</b><br><br><code>TypeScript</code> <code>React</code></td>
-<td width="34%"><b>Infrastructure</b><br><br><code>Linux</code> <code>Docker</code> <code>PostgreSQL</code></td></tr>
-</table>
+<p align="center">
+  <img width="100%" src="./assets/toolkit.svg" alt="Toolkit - Languages: Go, Python, Lua | Web: TypeScript, React | Infrastructure: Linux, Docker, PostgreSQL">
+</p>
 
 ## Activity
 

@@ -42,3 +42,25 @@ write(name.toLowerCase(),`<svg xmlns="http://www.w3.org/2000/svg" width="480" he
 <text x="70" y="42" font-family="monospace" font-size="14" letter-spacing="2" fill="#85beff">${tag}</text>
 <g font-family="Arial,sans-serif"><text x="24" y="98" font-weight="700" fill="#f1f6ff" font-size="29">${name}</text><text x="24" y="135" font-size="19" fill="#bed0e6">${desc}</text></g></svg>`)
 })
+
+// Toolkit card — three columns in the same visual language as the project cards.
+const toolkit=[
+['LANGUAGES',['Go','Python','Lua']],
+['WEB',['TypeScript','React']],
+['INFRASTRUCTURE',['Linux','Docker','PostgreSQL']]]
+let tk=''
+for(let j=0;j<14;j++)tk+='<path d="M735 122 Q'+(845-j*6)+' '+(106-j*4)+' 905 '+(58+j*3)+' T1095 '+(28+j*7)+'" />'
+let tkCols=''
+toolkit.forEach(([tag,items],i)=>{
+const x=24+i*480
+tkCols+='<text x="'+x+'" y="52" font-family="monospace" font-size="14" letter-spacing="2" fill="#85beff">'+tag+'</text>'
+tkCols+='<text x="'+x+'" y="114" font-family="monospace" font-size="21" fill="#f1f6ff">'+items.map((it,j)=>(j?'<tspan fill="#66baff"> &#183; </tspan>'+it:it)).join('')+'</text>'
+if(i)tkCols+='<line x1="'+(i*480)+'" y1="34" x2="'+(i*480)+'" y2="130" stroke="#294262" stroke-width="2"/>'
+})
+write('toolkit',`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="164" viewBox="0 0 1440 164">
+<defs><linearGradient id="tbg" x2="1" y2=".6"><stop stop-color="#101f35"/><stop offset="1" stop-color="#0c131f"/></linearGradient></defs>
+<rect x="1" y="1" width="1438" height="162" rx="15" fill="url(#tbg)" stroke="#294262" stroke-width="2"/>
+<g stroke="#388bff" fill="none" opacity=".16">${tk}</g>
+<g stroke="#66baff" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3" fill="none"><path transform="translate(1390 18)" d="M2 12h6l3-8 5 16 3-8h7"/></g>
+${tkCols}
+</svg>`)
