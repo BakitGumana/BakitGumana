@@ -24,8 +24,16 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#7aa2f7&color_dots=#ebedf0,#c9d8f6,#9db9ee,#6d93e2,#456bbd
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#bb9af7&color_dots=#161b22,#1e2f52,#2c4a7c,#4a71b4,#7aa2f7
+            dist/github-contribution-grid-snake.svg?color_snake=#0969da&color_dots=#ebedf0,#c9d8f6,#9db9ee,#6d93e2,#456bbd
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#8cdeff&color_dots=#202c40,#304967,#35699d,#347cca,#4b9df2
+
+      - name: Render blue activity wave
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          python3 scripts/activity.py || cp assets/wave.svg dist/activity.svg
 
       - name: Generate stats cards
         env:
