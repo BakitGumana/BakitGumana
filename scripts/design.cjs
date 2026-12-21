@@ -44,18 +44,28 @@ write(name.toLowerCase(),`<svg xmlns="http://www.w3.org/2000/svg" width="480" he
 })
 
 // Toolkit card — three columns in the same visual language as the project cards.
+// Tools render as icon tiles: self-contained skillicons SVGs inlined into the card
+// (external <image> refs would not load once GitHub proxies the SVG through camo).
 const toolkit=[
-['LANGUAGES',['Go','Python','Lua']],
-['WEB',['TypeScript','React']],
-['INFRASTRUCTURE',['Linux','Docker','PostgreSQL']]]
+['LANGUAGES',['go','py','lua']],
+['WEB',['ts','react']],
+['INFRASTRUCTURE',['linux','docker','postgres']]]
 let tk=''
 for(let j=0;j<14;j++)tk+='<path d="M735 122 Q'+(845-j*6)+' '+(106-j*4)+' 905 '+(58+j*3)+' T1095 '+(28+j*7)+'" />'
+const tile=(slug,x,y,size)=>{
+let s=fs.readFileSync('assets/icons/'+slug+'.svg','utf8')
+const m=s.match(/<svg[^>]*width="256" height="256"[\s\S]*?<\/svg>/)
+let inner=m[0].replace(/<svg([^>]*)>/,(mm,attrs)=>'<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'"'+attrs.replace(/\s(width|height|x|y)="[^"]*"/g,'')+'>')
+const p=slug.replace(/[^a-z0-9]/g,'')
+inner=inner.replace(/id="([^"]+)"/g,(mm,id)=>'id="'+p+'_'+id+'"').replace(/url\(#([^)]+)\)/g,(mm,id)=>'url(#'+p+'_'+id+')')
+return inner
+}
 let tkCols=''
 toolkit.forEach(([tag,items],i)=>{
 const x=24+i*480
-tkCols+='<text x="'+x+'" y="52" font-family="monospace" font-size="14" letter-spacing="2" fill="#85beff">'+tag+'</text>'
-tkCols+='<text x="'+x+'" y="114" font-family="monospace" font-size="21" fill="#f1f6ff">'+items.map((it,j)=>(j?'<tspan fill="#66baff"> &#183; </tspan>'+it:it)).join('')+'</text>'
-if(i)tkCols+='<line x1="'+(i*480)+'" y1="34" x2="'+(i*480)+'" y2="130" stroke="#294262" stroke-width="2"/>'
+tkCols+='<text x="'+x+'" y="46" font-family="monospace" font-size="14" letter-spacing="2" fill="#85beff">'+tag+'</text>'
+items.forEach((slug,j)=>{tkCols+=tile(slug,x+j*(64+18),66,64)})
+if(i)tkCols+='<line x1="'+(i*480)+'" y1="30" x2="'+(i*480)+'" y2="134" stroke="#294262" stroke-width="2"/>'
 })
 write('toolkit',`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="164" viewBox="0 0 1440 164">
 <defs><linearGradient id="tbg" x2="1" y2=".6"><stop stop-color="#101f35"/><stop offset="1" stop-color="#0c131f"/></linearGradient></defs>
