@@ -52,15 +52,15 @@ learn · build · ship · repeat
       </a>
     </td>
     <td align="center">
-      <a href="https://github.com/IloveSinigang666/Whoiisccomming">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=IloveSinigang666&repo=Whoiisccomming&theme=tokyonight&hide_border=false&v=2" alt="Whoiisccomming" />
+      <a href="https://github.com/IloveSinigang666/ZERQON">
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=IloveSinigang666&repo=ZERQON&theme=tokyonight&hide_border=false&v=2" alt="ZERQON" />
       </a>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://github.com/IloveSinigang666/SIEM">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=IloveSinigang666&repo=SIEM&theme=tokyonight&hide_border=false&v=2" alt="SIEM" />
+      <a href="https://github.com/IloveSinigang666/ORACULIS">
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=IloveSinigang666&repo=ORACULIS&theme=tokyonight&hide_border=false&v=2" alt="ORACULIS" />
       </a>
     </td>
     <td align="center">
@@ -85,7 +85,7 @@ learn · build · ship · repeat
 ## 🔥 · Streak
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=IloveSinigang666&theme=tokyonight&hide_border=false&locale=en" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com?user=IloveSinigang666&theme=tokyonight&hide_border=false&locale=en&v=2" alt="GitHub streak" />
 </div>
 
 ---
