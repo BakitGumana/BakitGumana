@@ -14,7 +14,7 @@ import os
 import urllib.request
 from xml.sax.saxutils import escape
 
-OWNER = os.environ.get("REPO_OWNER", "IloveSinigang666")
+OWNER = os.environ.get("REPO_OWNER", "BakitGumana")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_DIR = os.environ.get("OUT_DIR", "dist")
 
