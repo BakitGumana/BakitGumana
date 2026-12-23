@@ -19,7 +19,7 @@
   <a href="https://github.com/BakitGumana/HONEYTRAP"><img src="https://img.shields.io/badge/HONEYTRAP-honeypot_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="HONEYTRAP — honeypot monitoring"></a>
 </p>
 
-<p><a href="mailto:ryukisha788@gmail.com">Email me ↗</a>　 ·　 <a href="https://github.com/BakitGumana?tab=repositories">Browse repositories ↗</a></p>
+<p><a href="mailto:gabrieltristan455@gmail.com">Email me ↗</a>　 ·　 <a href="https://github.com/BakitGumana?tab=repositories">Browse repositories ↗</a></p>
 
 </div>
 
