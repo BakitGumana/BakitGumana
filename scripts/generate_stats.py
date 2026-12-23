@@ -2,16 +2,22 @@
 """Generate GitHub profile stat cards (tokyonight theme) as SVGs into dist/.
 
 Cards:
-  dist/stats.svg      - repos / stars / followers / member since
+  dist/stats.svg      - contributions / repos / stars / followers / member since
   dist/languages.svg  - language distribution bars (bytes of code)
 
 Uses only the Python standard library. Data is fetched live from the
-GitHub REST API, so every run reflects the current state of the account.
+GitHub REST/GraphQL API, so every run reflects the current state of the
+account. Contributions use the same trailing-year window as the profile
+graph, so the card matches GitHub's own "N contributions in the last year"
+heading. Note: the workflow's GITHUB_TOKEN sees public contributions only;
+set the GH_PAT secret (a user token with read:user) to also count private
+contributions, exactly like your profile page does.
 """
 
 import json
 import os
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
 OWNER = os.environ.get("REPO_OWNER", "BakitGumana")
@@ -47,6 +53,44 @@ def api(url):
         return json.load(res)
 
 
+def graphql(query, variables):
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query, "variables": variables}).encode(),
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "profile-stats-generator",
+        },
+    )
+    if TOKEN:
+        req.add_header("Authorization", f"Bearer {TOKEN}")
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.load(res)
+
+
+def fetch_contributions():
+    """Total contributions over the trailing year, like the profile graph."""
+    now = datetime.now(timezone.utc)
+    payload = graphql(
+        """
+        query($login: String!, $from: DateTime!, $to: DateTime!) {
+          user(login: $login) {
+            contributionsCollection(from: $from, to: $to) {
+              totalContributions
+            }
+          }
+        }
+        """,
+        {
+            "login": OWNER,
+            "from": (now - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        },
+    )
+    return payload["data"]["user"]["contributionsCollection"]["totalContributions"]
+
+
 def fetch_data():
     user = api(f"https://api.github.com/users/{OWNER}")
     repos = api(f"https://api.github.com/users/{OWNER}/repos?per_page=100&sort=updated")
@@ -60,7 +104,13 @@ def fetch_data():
                 langs[lang] = langs.get(lang, 0) + count
         except Exception:
             pass  # one repo failing should not break the card
+    try:
+        contributions = fetch_contributions()
+    except Exception as exc:
+        print(f"contributions fetch failed, rendering card without the row: {exc}")
+        contributions = None
     return {
+        "contributions": contributions,
         "repos": user.get("public_repos", 0),
         "stars": sum(r.get("stargazers_count", 0) for r in repos),
         "followers": user.get("followers", 0),
@@ -90,17 +140,21 @@ def card_frame(title):
 
 def stats_svg(data):
     rows = [
+        ("Contributions (1y)", data.get("contributions")),
         ("Total Repos", data["repos"]),
         ("Total Stars", data["stars"]),
         ("Followers", data["followers"]),
         ("GitHub Since", data["since"]),
     ]
+    rows = [(label, value) for label, value in rows if value is not None]
     body = [card_frame("GitHub Stats")]
-    y = 78
+    step = 25 if len(rows) > 4 else 30
+    y = 70 if len(rows) > 4 else 78
     for label, value in rows:
+        text = f"{value:,}" if isinstance(value, int) else str(value)
         body.append(f'<text class="tx" x="24" y="{y}" font-family="{FONT}" font-size="14">{escape(str(label))}</text>')
-        body.append(f'<text class="tx" x="316" y="{y}" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="600">{escape(str(value))}</text>')
-        y += 30
+        body.append(f'<text class="tx" x="316" y="{y}" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="600">{escape(text)}</text>')
+        y += step
     body.append(f'<text class="su" x="316" y="188" text-anchor="end" font-family="{FONT}" font-size="9">auto-updated every 6h</text>')
     body.append("</svg>")
     return "".join(body)

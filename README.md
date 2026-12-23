@@ -12,10 +12,10 @@
 </p>
 
 <p>
-  <a href="https://github.com/BakitGumana/SENTRIX-XDR"><img src="https://img.shields.io/badge/SENTRIX--XDR-endpoint_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="SENTRIX-XDR — endpoint monitoring"></a>
+  <a href="https://github.com/BakitGumana/SENTRA"><img src="https://img.shields.io/badge/SENTRA-endpoint_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="SENTRA — endpoint monitoring"></a>
   <a href="https://github.com/BakitGumana/ZERQON"><img src="https://img.shields.io/badge/ZERQON-web_security-66baff?style=flat-square&labelColor=0c131f" alt="ZERQON — web security assessments"></a>
   <br>
-  <a href="https://github.com/BakitGumana/ORACULIS"><img src="https://img.shields.io/badge/ORACULIS-OSINT_recon-85beff?style=flat-square&labelColor=0c131f" alt="ORACULIS — open-source intelligence"></a>
+  <a href="https://github.com/BakitGumana/ORACULISS"><img src="https://img.shields.io/badge/ORACULISS-OSINT_recon-85beff?style=flat-square&labelColor=0c131f" alt="ORACULISS — open-source intelligence"></a>
   <a href="https://github.com/BakitGumana/HONEYTRAP"><img src="https://img.shields.io/badge/HONEYTRAP-honeypot_monitoring-388bff?style=flat-square&labelColor=0c131f" alt="HONEYTRAP — honeypot monitoring"></a>
 </p>
 
@@ -25,10 +25,10 @@
 
 <h2>Selected projects</h2>
 <p align="center">
-  <a href="https://github.com/BakitGumana/SENTRIX-XDR"><img width="49%" src="./assets/sentrix-xdr.svg" alt="SENTRIX-XDR — Endpoint monitoring"></a>
+  <a href="https://github.com/BakitGumana/SENTRA"><img width="49%" src="./assets/sentrix-xdr.svg" alt="SENTRA — Endpoint monitoring"></a>
   <a href="https://github.com/BakitGumana/ZERQON"><img width="49%" src="./assets/zerqon.svg" alt="ZERQON — Web security assessments"></a>
   <br>
-  <a href="https://github.com/BakitGumana/ORACULIS"><img width="49%" src="./assets/oraculis.svg" alt="ORACULIS — Open-source intelligence"></a>
+  <a href="https://github.com/BakitGumana/ORACULISS"><img width="49%" src="./assets/oraculis.svg" alt="ORACULISS — Open-source intelligence"></a>
   <a href="https://github.com/BakitGumana/HONEYTRAP"><img width="49%" src="./assets/honeytrap.svg" alt="HONEYTRAP — Honeypot monitoring"></a>
 </p>
 
@@ -56,8 +56,8 @@
 <summary>GitHub stats, languages and streak</summary>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/BakitGumana/BakitGumana/output/stats.svg?v=3" alt="GitHub stats" />
-  <img src="https://raw.githubusercontent.com/BakitGumana/BakitGumana/output/languages.svg?v=3" alt="Languages" />
+  <img src="https://raw.githubusercontent.com/BakitGumana/BakitGumana/output/stats.svg?v=4" alt="GitHub stats" />
+  <img src="https://raw.githubusercontent.com/BakitGumana/BakitGumana/output/languages.svg?v=4" alt="Languages" />
 </p>
 
 ---
@@ -65,7 +65,7 @@
 ### Streak
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=BakitGumana&theme=github-dark-blue&hide_border=false&locale=en&v=2" alt="GitHub streak" />
+  <img src="https://streak-stats.demolab.com?user=BakitGumana&theme=github-dark-blue&hide_border=false&locale=en&v=3" alt="GitHub streak" />
 </div>
 
 </details>
