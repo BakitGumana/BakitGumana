@@ -11,14 +11,6 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=2800&pause=900&color=2F81F7&center=true&vCenter=true&width=680&height=70&lines=Cybersecurity+student+in+the+Philippines;I+build+tools+that+help+analysts;spot+threats+%C2%B7+investigate+alerts+%C2%B7+review+findings;XDR+%C2%B7+web+security+%C2%B7+OSINT+%C2%B7+honeypots" alt="Cybersecurity student in the Philippines — building tools for analysts">
 </p>
 
-<p>
-  <a href="https://github.com/BakitGumana/SENTRA"><img src="https://img.shields.io/badge/SENTRA-endpoint_detection-1f6feb?style=flat-square&labelColor=0c131f" alt="SENTRA — endpoint detection and response"></a>
-  <a href="https://github.com/BakitGumana/ZERQON"><img src="https://img.shields.io/badge/ZERQON-offensive_security-1f6feb?style=flat-square&labelColor=0c131f" alt="ZERQON — offensive security scanner"></a>
-  <br>
-  <a href="https://github.com/BakitGumana/ORACULISS"><img src="https://img.shields.io/badge/ORACULISS-live_OSINT-1f6feb?style=flat-square&labelColor=0c131f" alt="ORACULISS — live open-source intelligence"></a>
-  <a href="https://github.com/BakitGumana/HONEYTRAP"><img src="https://img.shields.io/badge/HONEYTRAP-honeypot_monitoring-1f6feb?style=flat-square&labelColor=0c131f" alt="HONEYTRAP — honeypot monitoring"></a>
-</p>
-
 <p><a href="mailto:gabrieltristan455@gmail.com">Email me ↗</a>　 ·　 <a href="https://github.com/BakitGumana?tab=repositories">Browse repositories ↗</a></p>
 
 </div>
