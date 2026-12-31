@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate GitHub profile stat cards (tokyonight theme) as SVGs into dist/.
+"""Generate GitHub profile stat cards (blue theme, matching the README artwork) as SVGs into dist/.
 
 Cards:
   dist/stats.svg      - contributions / repos / stars / followers / member since
@@ -17,7 +17,6 @@ contributions, exactly like your profile page does.
 import json
 import os
 import urllib.request
-from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
 OWNER = os.environ.get("REPO_OWNER", "BakitGumana")
@@ -38,8 +37,8 @@ LANG_COLORS = {
 DEFAULT_COLOR = "#8b949e"
 
 # Palettes: light-mode values, auto-switched via CSS media query
-LIGHT = {"bg": "#f4f4f8", "bo": "#d8d8e0", "hd": "#7c4dcf", "tx": "#24292f", "su": "#57606a", "tr": "#e1e4ea"}
-DARK = {"bg": "#16161e", "bo": "#2a2e42", "hd": "#bb9af7", "tx": "#c0caf5", "su": "#565f89", "tr": "#1f2335"}
+LIGHT = {"bg": "#f6f9fe", "bo": "#cbd9ec", "hd": "#0969da", "tx": "#1f2a3a", "su": "#57606a", "tr": "#dde6f2"}
+DARK = {"bg": "#0c131f", "bo": "#294262", "hd": "#85beff", "tx": "#e6eefb", "su": "#8fa3bd", "tr": "#1c2a40"}
 
 
 def api(url):
@@ -70,25 +69,26 @@ def graphql(query, variables):
 
 
 def fetch_contributions():
-    """Total contributions over the trailing year, like the profile graph."""
-    now = datetime.now(timezone.utc)
+    """Total contributions over the trailing year, like the profile graph.
+
+    Uses the API's default window (the last year), same as activity.py.
+    """
     payload = graphql(
         """
-        query($login: String!, $from: DateTime!, $to: DateTime!) {
+        query($login: String!) {
           user(login: $login) {
-            contributionsCollection(from: $from, to: $to) {
-              totalContributions
+            contributionsCollection {
+              contributionCalendar { totalContributions }
             }
           }
         }
         """,
-        {
-            "login": OWNER,
-            "from": (now - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        },
+        {"login": OWNER},
     )
-    return payload["data"]["user"]["contributionsCollection"]["totalContributions"]
+    if payload.get("errors"):
+        raise RuntimeError(payload["errors"])
+    calendar = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    return calendar["totalContributions"]
 
 
 def fetch_data():
@@ -155,7 +155,7 @@ def stats_svg(data):
         body.append(f'<text class="tx" x="24" y="{y}" font-family="{FONT}" font-size="14">{escape(str(label))}</text>')
         body.append(f'<text class="tx" x="316" y="{y}" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="600">{escape(text)}</text>')
         y += step
-    body.append(f'<text class="su" x="316" y="188" text-anchor="end" font-family="{FONT}" font-size="9">auto-updated every 6h</text>')
+    body.append(f'<text class="su" x="316" y="188" text-anchor="end" font-family="{FONT}" font-size="10">auto-updated every 6h</text>')
     body.append("</svg>")
     return "".join(body)
 
@@ -176,10 +176,10 @@ def languages_svg(data):
         bar_w = max(2, round(292 * pct / 100))
         body.append(f'<text class="tx" x="24" y="{y}" font-family="{FONT}" font-size="12">{escape(lang)}</text>')
         body.append(f'<text class="su" x="316" y="{y}" text-anchor="end" font-family="{FONT}" font-size="11">{pct:.1f}%</text>')
-        body.append(f'<rect class="tr" x="24" y="{y + 6}" width="292" height="8" rx="4"/>')
-        body.append(f'<rect x="24" y="{y + 6}" width="{bar_w}" height="8" rx="4" fill="{color}"/>')
+        body.append(f'<rect class="tr" x="24" y="{y + 6}" width="292" height="6" rx="3"/>')
+        body.append(f'<rect x="24" y="{y + 6}" width="{bar_w}" height="6" rx="3" fill="{color}"/>')
         y += 26
-    body.append(f'<text class="su" x="316" y="188" text-anchor="end" font-family="{FONT}" font-size="9">by bytes of code</text>')
+    body.append(f'<text class="su" x="316" y="42" text-anchor="end" font-family="{FONT}" font-size="11">by bytes of code</text>')
     body.append("</svg>")
     return "".join(body)
 
